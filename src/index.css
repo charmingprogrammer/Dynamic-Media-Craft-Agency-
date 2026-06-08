@@ -1,0 +1,463 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+
+@layer base {
+  :root {
+    --background: 220 20% 4%;
+    --foreground: 210 20% 95%;
+
+    --card: 220 18% 8%;
+    --card-foreground: 210 20% 95%;
+
+    --popover: 220 18% 8%;
+    --popover-foreground: 210 20% 95%;
+
+    --primary: 210 100% 56%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 220 16% 14%;
+    --secondary-foreground: 210 20% 90%;
+
+    --muted: 220 14% 12%;
+    --muted-foreground: 215 14% 55%;
+
+    --accent: 170 80% 50%;
+    --accent-foreground: 220 20% 4%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 220 14% 16%;
+    --input: 220 14% 16%;
+    --ring: 210 100% 56%;
+
+    --radius: 0.75rem;
+
+    --gradient-primary: linear-gradient(135deg, hsl(210 100% 56%), hsl(170 80% 50%));
+    --gradient-surface: linear-gradient(180deg, hsl(220 18% 8%), hsl(220 20% 4%));
+    --gradient-glow: radial-gradient(ellipse at 50% 0%, hsl(210 100% 56% / 0.15), transparent 60%);
+
+    --sidebar-background: 220 18% 6%;
+    --sidebar-foreground: 210 20% 90%;
+    --sidebar-primary: 210 100% 56%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 220 14% 14%;
+    --sidebar-accent-foreground: 210 20% 90%;
+    --sidebar-border: 220 14% 16%;
+    --sidebar-ring: 210 100% 56%;
+
+    --font-heading: 'Space Grotesk', sans-serif;
+    --font-body: 'Inter', sans-serif;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-padding-top: 25px;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-heading);
+  }
+
+  .home-page-orb {
+    position: absolute;
+    border-radius: 9999px;
+    filter: blur(48px);
+    opacity: 0.72;
+    transform: translate3d(0, 0, 0);
+  }
+
+  .home-page-orb-1 {
+    width: 320px;
+    height: 320px;
+    top: -90px;
+    left: -120px;
+    background: rgba(56, 189, 248, 0.22);
+    animation: orbDrift1 18s ease-in-out infinite;
+  }
+
+  .home-page-orb-2 {
+    width: 260px;
+    height: 260px;
+    bottom: 20%;
+    right: -80px;
+    background: rgba(168, 85, 247, 0.18);
+    animation: orbDrift2 20s ease-in-out infinite;
+  }
+
+  .home-page-orb-3 {
+    width: 160px;
+    height: 160px;
+    top: 35%;
+    right: 10%;
+    background: rgba(34, 197, 94, 0.2);
+    animation: orbDrift3 16s ease-in-out infinite;
+  }
+}
+
+@layer utilities {
+  .text-gradient {
+    background: var(--gradient-primary);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .bg-gradient-primary {
+    background: var(--gradient-primary);
+  }
+
+  .bg-gradient-surface {
+    background: var(--gradient-surface);
+  }
+
+  .glow-primary {
+    box-shadow: 0 0 30px -5px hsl(210 100% 56% / 0.4);
+  }
+
+  .glass {
+    background: hsl(220 18% 8% / 0.6);
+    backdrop-filter: blur(20px);
+    border: 1px solid hsl(220 14% 20% / 0.5);
+  }
+
+  .dropdown-field {
+    appearance: none;
+    cursor: pointer;
+    padding-right: 3rem;
+    background-color: hsl(var(--background) / 0.88);
+    background-image:
+      linear-gradient(45deg, transparent 50%, hsl(var(--accent)) 50%),
+      linear-gradient(135deg, hsl(var(--accent)) 50%, transparent 50%),
+      linear-gradient(180deg, hsl(var(--card) / 0.95), hsl(var(--background) / 0.88));
+    background-position:
+      calc(100% - 1.25rem) 50%,
+      calc(100% - 0.9rem) 50%,
+      0 0;
+    background-size:
+      0.38rem 0.38rem,
+      0.38rem 0.38rem,
+      100% 100%;
+    background-repeat: no-repeat;
+    box-shadow:
+      inset 0 1px 0 hsl(var(--foreground) / 0.06),
+      0 12px 30px hsl(220 20% 2% / 0.18);
+    transition: border-color 180ms ease, box-shadow 180ms ease, background-color 180ms ease;
+  }
+
+  .dropdown-field::-ms-expand {
+    display: none;
+  }
+
+  .dropdown-field:required:invalid {
+    color: hsl(var(--muted-foreground));
+  }
+
+  .dropdown-field:hover {
+    border-color: hsl(var(--primary) / 0.45);
+    background-color: hsl(var(--card) / 0.96);
+  }
+
+  .dropdown-field:focus {
+    border-color: hsl(var(--accent) / 0.85);
+    box-shadow:
+      0 0 0 3px hsl(var(--accent) / 0.12),
+      0 18px 40px hsl(220 20% 2% / 0.24);
+    outline: none;
+  }
+
+  .dropdown-field option {
+    background: hsl(var(--card));
+    color: hsl(var(--foreground));
+  }
+
+  .dropdown-field option[value=""] {
+    color: hsl(var(--muted-foreground));
+  }
+
+  .animate-float {
+    animation: float 6s ease-in-out infinite;
+  }
+
+  .animate-fade-up {
+    animation: fadeUp 0.8s ease-out forwards;
+    opacity: 0;
+  }
+
+  .animate-fade-up-delay-1 {
+    animation: fadeUp 0.8s ease-out 0.15s forwards;
+    opacity: 0;
+  }
+
+  .animate-fade-up-delay-2 {
+    animation: fadeUp 0.8s ease-out 0.3s forwards;
+    opacity: 0;
+  }
+
+  .animate-fade-up-delay-3 {
+    animation: fadeUp 0.8s ease-out 0.45s forwards;
+    opacity: 0;
+  }
+
+  .hero-grid {
+    background-image:
+      linear-gradient(hsl(210 100% 56% / 0.12) 1px, transparent 1px),
+      linear-gradient(90deg, hsl(170 80% 50% / 0.1) 1px, transparent 1px);
+    background-size: 72px 72px;
+    animation: gridDrift 18s linear infinite;
+  }
+
+  .hero-underline {
+    transform-origin: left;
+    animation: underlineReveal 1.2s ease-out 0.9s both;
+  }
+
+  .hero-scan {
+    animation: heroScan 5s ease-in-out infinite;
+  }
+
+  .hero-card-motion {
+    animation: cardFloat 6s ease-in-out infinite;
+    transition: transform 500ms ease, border-color 300ms ease;
+  }
+
+  .hero-card-motion:hover {
+    border-color: hsl(var(--primary) / 0.45);
+  }
+
+  .hero-progress {
+    animation: progressPulse 3.8s ease-in-out infinite;
+    transform-origin: left;
+  }
+
+  .nav-shell {
+    position: relative;
+  }
+
+  .nav-shell::before {
+    content: "";
+    position: absolute;
+    inset: -1px;
+    z-index: -1;
+    border-radius: 1rem;
+    background: linear-gradient(
+      135deg,
+      hsl(var(--primary) / 0.35),
+      transparent 34%,
+      hsl(var(--accent) / 0.25)
+    );
+    opacity: 0.65;
+  }
+
+  .nav-link-shine {
+    animation: navShine 2.4s ease-in-out infinite;
+  }
+
+  .signal-mesh {
+    background-image:
+      linear-gradient(115deg, transparent 0 18%, hsl(var(--primary) / 0.12) 18.25% 18.5%, transparent 18.75% 100%),
+      linear-gradient(65deg, transparent 0 28%, hsl(32 95% 58% / 0.12) 28.25% 28.5%, transparent 28.75% 100%),
+      linear-gradient(hsl(var(--accent) / 0.08) 1px, transparent 1px);
+    background-size: 180px 180px, 220px 220px, 48px 48px;
+    animation: signalMesh 22s linear infinite;
+  }
+
+  .marquee-track {
+    animation: marqueeSlide 28s linear infinite;
+  }
+
+  .pulse-console::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(90deg, transparent, hsl(var(--primary) / 0.08), transparent),
+      repeating-linear-gradient(0deg, transparent 0 18px, hsl(var(--foreground) / 0.025) 19px 20px);
+    pointer-events: none;
+    animation: consoleScan 6s ease-in-out infinite;
+  }
+
+  .signal-card::before {
+    content: "";
+    position: absolute;
+    inset: -1px;
+    background: conic-gradient(
+      from 180deg,
+      transparent,
+      hsl(var(--accent) / 0.75),
+      hsl(32 95% 58% / 0.75),
+      transparent 38%
+    );
+    opacity: 0;
+    transition: opacity 450ms ease;
+  }
+
+  .signal-card::after {
+    content: "";
+    position: absolute;
+    inset: 1px;
+    border-radius: 0.7rem;
+    background: hsl(var(--background) / 0.78);
+  }
+
+  .signal-card:hover::before {
+    opacity: 1;
+    animation: cardBorderSpin 3s linear infinite;
+  }
+
+  .step-sweep {
+    background: linear-gradient(110deg, transparent, hsl(var(--accent) / 0.12), transparent);
+    transform: translateX(-120%);
+    animation: stepSweep 2.8s ease-in-out infinite;
+  }
+
+  .signal-bars span {
+    transform-origin: bottom;
+    animation: barLift 2.8s ease-in-out infinite;
+  }
+
+  .orbit-ring {
+    position: relative;
+    animation: orbitPulse 5s ease-in-out infinite;
+  }
+
+  .orbit-ring::before,
+  .orbit-ring::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0.7rem;
+    height: 0.7rem;
+    border-radius: 999px;
+    background: hsl(var(--accent));
+    box-shadow: 0 0 18px hsl(var(--accent) / 0.65);
+    transform: rotate(0deg) translateX(4.55rem) translateY(-50%);
+    transform-origin: 0 0;
+    animation: orbitPoint 6s linear infinite;
+  }
+
+  .orbit-ring::after {
+    width: 0.55rem;
+    height: 0.55rem;
+    background: hsl(32 95% 58%);
+    box-shadow: 0 0 18px hsl(32 95% 58% / 0.65);
+    animation-duration: 8s;
+    animation-direction: reverse;
+  }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-20px); }
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes gridDrift {
+  from { background-position: 0 0; }
+  to { background-position: 72px 72px; }
+}
+
+@keyframes underlineReveal {
+  from { transform: scaleX(0); opacity: 0; }
+  to { transform: scaleX(1); opacity: 1; }
+}
+
+@keyframes heroScan {
+  0%, 100% { transform: translateY(-120%); opacity: 0; }
+  35%, 60% { opacity: 1; }
+  70% { transform: translateY(520%); opacity: 0; }
+}
+
+@keyframes cardFloat {
+  0%, 100% { translate: 0 0; }
+  50% { translate: 0 -8px; }
+}
+
+@keyframes progressPulse {
+  0%, 100% { transform: scaleX(0.78); }
+  50% { transform: scaleX(0.92); }
+}
+
+@keyframes navShine {
+  0% { transform: translateX(-140%) rotate(12deg); }
+  55%, 100% { transform: translateX(680%) rotate(12deg); }
+}
+
+@keyframes orbDrift1 {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(16px, 42px) scale(1.04); }
+}
+
+@keyframes orbDrift2 {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(-28px, -22px) scale(1.03); }
+}
+
+@keyframes orbDrift3 {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(22px, -14px) scale(1.05); }
+}
+
+@keyframes signalMesh {
+  from { background-position: 0 0, 0 0, 0 0; }
+  to { background-position: 180px 180px, -220px 220px, 48px 48px; }
+}
+
+@keyframes marqueeSlide {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+@keyframes consoleScan {
+  0%, 100% { transform: translateX(-35%); opacity: 0.4; }
+  50% { transform: translateX(35%); opacity: 0.85; }
+}
+
+@keyframes cardBorderSpin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes stepSweep {
+  0%, 100% { transform: translateX(-120%); }
+  45%, 65% { transform: translateX(120%); }
+}
+
+@keyframes barLift {
+  0%, 100% { transform: scaleY(0.72); opacity: 0.65; }
+  50% { transform: scaleY(1); opacity: 1; }
+}
+
+@keyframes orbitPulse {
+  0%, 100% { border-color: hsl(var(--accent) / 0.3); }
+  50% { border-color: hsl(32 95% 58% / 0.55); }
+}
+
+@keyframes orbitPoint {
+  to { transform: rotate(360deg) translateX(4.55rem) translateY(-50%); }
+}
